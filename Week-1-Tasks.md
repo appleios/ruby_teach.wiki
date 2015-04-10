@@ -11,20 +11,20 @@ abc12 def34 abc56
 *Подсказка: Использовать scan.*
 ###### 2. Определить, является ли строка правильным e-mail адресом:
 ```ruby
-"aziz.latypov@gmail.com".is_email? # => true
-"123.123".is_email? # => false
-"not-a-mail.ru".is_email? # => false
+is_email("aziz.latypov@gmail.com") # => true
+is_email 123.to_s+".123"           # => false
+is_email "not-a-mail.ru"           # => false
 ```
-*Подсказка: Расширить класс String новым методом.*
+*Подсказка: Можно расширить класс String новым методом: `"my@email.com".is_email?`.*
 ###### 3. Определить является ли строка записью числа с плавающей точкой
 ```ruby
-"123.456".is_float? # => true
-"123.0".is_float?   # => true
-"123.".is_float?    # => true
-"123".is_float?     # => false
-"123.abc".is_float? # => false
+is_float("123.456") # => true
+is_float 123.0.to_s # => true
+is_float "123."     # => true
+is_float("123")     # => false
+is_float("123.abc") # => false
 ```
-*Подсказка: Расширить класс String новым методом.*
+*Подсказка: Можно расширить класс String новым методом `"123.45".is_float?`.*
 ###### 4. Подсчитать в тесте количество предложений и слов (`"There're. Five. Sentences. And Words."`).
 *Подсказка: Использовать `split` и/или `scan`.*
 ###### 5. Убрать из теста все вспомогательные слова - is, are, a, the.
@@ -32,7 +32,7 @@ abc12 def34 abc56
 ###### 6. Написать функцию, которая принимает параметр `count` и блок и вызывает его `count` раз.
 ###### 7. Написать функцию, которая принимает в качестве последнего аргумента `Hash` и печатает каждый ключ в перевернутом виде (reverse).
 ```ruby
-myFunc :abc => "123", :def => "456"
+myFunc :abc => "123", :def => "456" # эквивалентно myFunc({:abc => "123", :def => "456"})
 # => cba
 # => fed
 ```
@@ -47,7 +47,7 @@ this text contains [pars (()()) (and(can be) very ) complex]. But ((it) is) [bal
 ```
 this is (()))() not balanced.
 ```
-*Подсказка: Можно расширить класс String новым методом.*
+*Подсказка: Можно расширить класс String новым методом `"(())".balanced?`.*
 ###### 10. Реализовать алгоритмы сортировки quick_sort и merge_sort расширив Array
 ```ruby
 class Array

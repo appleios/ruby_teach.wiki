@@ -52,11 +52,11 @@ this is (()))() not balanced.
 ```ruby
 class Array
   def quick_sort(&compare_block)
-    ... if compare_block.call(x,y) ...
+    ... if compare_block.call(self[x], self[y]) ...
   end
 
   def merge_sort(&compare_block)
-    ... if yield x,y ... # тоже самое, что и вызов выше
+    ... if yield self[x], self[y] ... # тоже самое, что и вызов выше
   end
 end
 

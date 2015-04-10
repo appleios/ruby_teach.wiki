@@ -51,7 +51,7 @@ this is (()))() not balanced.
 ###### 10. Реализовать алгоритмы сортировки quick_sort и merge_sort расширив Array
 ```ruby
 class Array
-  def quick_sort(&compare_block)
+  def quick_sort!(&compare_block)
     ... if compare_block.call(self[x], self[y]) ...
   end
 

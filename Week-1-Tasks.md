@@ -53,7 +53,7 @@ this is (()))() not balanced.
 ###### 10. Реализовать алгоритмы сортировки quick_sort и merge_sort расширив Array
 ```ruby
 class Array
-  def quick_sort!(&compare_block)
+  def quick_sort(&compare_block)
     ... if compare_block.call(self[x], self[y]) ...
   end
 
@@ -64,3 +64,5 @@ end
 
 [11,-2,53,24,-15].quick_sort { |x,y| x < y } # блок выполняет сравнение двух элементов
 ```
+###### 11. Реализовать метод `choose`, расширив `Array`.
+Метод принимает на вход блок и должен создавать новый массив, если результат выполнения блока положителен. (Аналог метода `select`).

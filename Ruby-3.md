@@ -393,7 +393,7 @@ puts a.what_am_i
 # => NameError: uninitialized constant Circle
 ```
 
-####### The Scope of Constants
+###### The Scope of Constants
 
 ```ruby
 Pi = 3.141592

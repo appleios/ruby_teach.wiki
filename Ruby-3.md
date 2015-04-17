@@ -349,25 +349,6 @@ end
 puts "sending email.." if "my@email.com".is_email?
 ```
 
-##### Переопределение new
-
-Когда вы пишем `Name.new` для создания нового объекта, по умолчанию выполняется метод `new` класса. Можно например так переопределить этот метод:
-```ruby
-class Class
-  alias old_new new
-  def new(*args)
-    print "Creating a new ", self.name, "\n"
-    old_new(*args)
-  end
-end
-
-class Name
-end
-
-n = Name.new
-# => Creating a new Name
-```
-
 ##### Вложенные классы
 
 В ruby мы можем создавать вложенные класса, например для сокрытия некоторых деталей реализации:

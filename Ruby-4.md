@@ -99,7 +99,7 @@ end
 
 ###### Object and BasicObject
 
-В языке ruby, все классы (если это не исключается специальными способами) прямо или косвенно наследуются от класса (Object)[http://ruby-doc.org/core-2.2.1/Object.html], который в свою очередь наследуется от [BasicObject](http://ruby-doc.org/core-2.2.1/BasicObject.html).
+В языке ruby, все классы (если это не исключается специальными способами) прямо или косвенно наследуются от класса [Object](http://ruby-doc.org/core-2.2.1/Object.html), который в свою очередь наследуется от [BasicObject](http://ruby-doc.org/core-2.2.1/BasicObject.html).
 
 Послать сообщение объекту можено с помощью метода `send`, определенного в `Object`:
 ```ruby

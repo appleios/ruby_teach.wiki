@@ -1,11 +1,11 @@
 
 #### Наследование и полиморфизм
 
-###### Переопределение методов предка
+##### Переопределение методов предка
 
-Очень часто, и особенно в более-менее крупных омпрьютерных программах, возникает ситуация, когда объекты предметной области естественным образом организуются в некие категории, причем объекты каждой категории могут иметь подкатегории и т.д., образуя таким образом, **иерархию типов объектов**.
+Очень часто, и особенно в более-менее крупных компьютерных программах, возникает ситуация, когда объекты предметной области естественным образом организуются в некие категории, причем объекты каждой категории могут иметь подкатегории и т.д., образуя таким образом, **иерархию типов объектов**.
 
- С точки зрения структур данных, расположенных в памяти, наследование преставляет собой добавление новых полей данных к ранее описанному классу.
+С точки зрения структур данных, расположенных в памяти, наследование представляет собой добавление новых полей данных к ранее описанному классу.
 ```ruby
 Pi = 3.14159265
 
@@ -42,7 +42,7 @@ puts c.area
 
 В приведенном примере `Shape` является **родительским** или **базовым** классом, а `Square` и `Circle` - **унаследованными** или **потомком** классом. Таким образом наследование служит для перехода от общего к частному, или говоря инчае, уточнению свойств подкласса.
 
-Ключево слов `protected` позволяет сделать часть *базового* класса невидимой для всех, кроме *потомков*. При наследовании можно использовать `public` и `protected` методы класса-предка, а также переопределить (`override`) все или некоторые из них. 
+Ключевое слов `protected` позволяет сделать часть *базового* класса невидимой для всех, кроме *потомков*. При наследовании можно использовать `public` и `protected` методы класса-предка, а также переопределить (`override`) все или некоторые из них. 
 
 ###### Super
 
@@ -69,7 +69,7 @@ puts Bird.new.move
 
 ##### Полиморфизм
 
-Polymorphism is the concept of writing code that can work with objects of multiple types and classes at once. 
+Полиморфизм концепция написания кода, который может работать с объектами различных типов и классов сразу.
 
 ```ruby
 class Animal
@@ -114,9 +114,13 @@ k.send :hello, "gentle", "readers"   #=> "Hello gentle readers"
 
 ##### Модули (Modules, Namespaces, and Mix-Ins)
 
-Modules provide a structure to collect Ruby classes, methods, and constants into a single, separately named and defined unit. This is useful so you can avoid clashes with existing classes, methods, and constants, and also so that you can add (mix in) the functionality of modules into your classes. 
+Modules provide a structure to collect Ruby classes, methods, and constants into a single, separately named and defined unit. This is useful so you can avoid clashes with existing classes, methods, and constants, and also so that you can add (mix in) the functionality of modules into your classes.
+
+Модули представляют собой коллекцию классов Ruby, методов и констант в отдельном пространстве имен. Это позволяет избежать ситуации известной как конфликт имен, а также методы используются для "подмешивания" некоторого функционала в класс.
 
 ###### Namespaces
+
+Пространства имен (namespace) используются для избежания ситуации, когда водной и той же области видимости находятся две функции с одним и тем же именем. Допустим:
 ```ruby
 # first file
 def random
@@ -131,11 +135,13 @@ end
 # main file
 require 'number_stuff'
 require 'letter_stuff'
-puts random
+puts random # which function to call?
 ```
-.... situation is known as a *name conflict*.
+.... данная ситуация известна как конфликт имен (*name conflict*).
 
 Modules help to solve these conflicts by providing namespaces that can contain any number of classes, methods, and constants, and allow you to address them directly. For example:
+
+Модули помогают решить эти конфликты, предоставляют пространства имен, которые могут содержать любое количество классов, методов и констант, и позволяют обращаться к ним напрямую. Например:
 
 ```ruby
 module NumberStuff
@@ -154,15 +160,16 @@ puts NumberStuff.random
 puts LetterStuff.random
 ```
 
-##### Mix-ins
+##### Примеси (Mix-ins)
 
-You discovered that Ruby doesn’t support multiple inheritance, the ability to inherit from multiple classes at the same time. Instead, Ruby’s inheritance functionality only lets you create simple trees of classes, avoiding the confusion inherent with multiple inheritance systems.
+Руби не поддерживает множественное наследование - способность наследовать от нескольких классов одновременно. Вместо этого, функциональность наследования Руби только позволяет создавать простые деревья классов, избегая путаницы, возникающей при использовании нескольких графов наследования.
 
-Модуль представляет собой именованную группу -- контейнер для методов и констант. Если в ней разместить методы, их можно будет «подмешать» к методам любого класса.
+Модуль представляет собой именованную группу -- контейнер для методов и констант. Если в ней разместить методы, их можно будет "подмешать" к методам любого класса.
 
-Сила модулей в том, что он может одновременно входить в состав различных классов, а в один класс к тому же можно «подмешивать» различные модули, за счет чего достигается сумасшедшее количество комбинаций функциональных возможностей объекта без дублирования кода.
+Сила модулей в том, что он может одновременно входить в состав различных классов, а в один класс к тому же можно "подмешивать" различные модули, за счет чего достигается сумасшедшее количество комбинаций функциональных возможностей объекта без дублирования кода.
 
 Модули в Ruby тоже являются объектами, однако, в отличие от классов, как объекты используются редко. Основное предназначение модуля — быть поставщиком методов для классов и отдельных объектов.
+
 ```ruby
 module Cappuccinator
   def create_foam
@@ -181,7 +188,7 @@ module Cappuccinator
   end
 end
 ```
-Теперь надо включить этот модуль в «Капучинщик», удалив его старые методы:
+Теперь надо включить этот модуль:
 ```ruby
 class CappuccinoMachine < CoffeeMachine
   include Cappuccinator
@@ -189,45 +196,23 @@ end
 ```
 Обратите внимание, что методы модуля располагаются над методами экземпляра класса, к которому подключается этот модуль. Это означает, что задав одноименный метод модуля в классе, мы его перекроем.
 
-Но инженеры уже задницей чувствуют, что завтра может поступить команда включить латте-арт еще в какую-то модель! Наверное, лучше вынести его в отдельный модуль:
-```ruby
-module LatteArt
-  private
-
-  def push_foam
-    puts "Красивыми узорами выкладываем пену в чашку."
-  end
-end
-```
-Тогда CapsuleCappuccino, очевидно, можно переписать:
-```ruby
-class CapsuleCappuccino < CapsuleMachine
-  include Cappuccinator
-  include LatteArt
-end
-```
-Порядок подключения модулей имеет значение, потому что модуль, включенный в класс первым, оказывается над модулем, «подмешанным» после него (точно, как они записаны в объявлении класса). Следовательно, методы последнего будут перекрывать методы все остальных модулей (но все равно не смогут перекрыть методы экземпляра класса).
+Порядок подключения модулей имеет значение, потому что модуль, включенный в класс первым, оказывается над модулем, 
+"подмешанным" после него (точно, как они записаны в объявлении класса). Следовательно, методы последнего будут перекрывать методы все остальных модулей (но все равно не смогут перекрыть методы экземпляра класса).
 
 ###### Enumerable
 
-In previous chapters you’ve performed the process of iteration, like so:
+В предыдущих главах вы выполнили процесс итерации, например, так:
 ```ruby
 [1,2,3,4,5].each { |number| puts number }
 ```
 
-The each iterator gives you a lot of power, as it allows you to go through all the elements of an array or a hash and use the data you retrieve to work out, for example, the mean aver- age of an array of numbers, or the length of the longest string in an array, like so:
-```ruby
-my_array = %w{this is a test of the longest word check}
-longest_word = ''
-my_array.each do |word|
-  longest_word = word if longest_word.length < word.length
-end
-puts longest_word
-```
+Итератор позволяет пройти через все элементы массива или хэша и использовать данные, в процессе. 
 
-However, the Array class (for one) has preincluded the methods provided by the *Enumerable* module, a module that supplies about 20 useful counting- and iteration- related methods, including `collect, detect, find, find_all, include?, max, min, select, sort, and to_a`. All of these use Array’s each method to do their jobs, and if your class can imple- ment an `each` method, you can `include Enumerable`, and get all those methods for freein your own class!
+However, the Array class (for one) has preincluded the methods provided by the *Enumerable* module, a module that supplies about 20 useful counting- and iteration- related methods, including `collect, detect, find, find_all, include?, max, min, select, sort, and to_a`. All of these use Array’s each method to do their jobs, and if your class can implement an `each` method, you can `include Enumerable`, and get all those methods for freein your own class!
 
-First, some examples of the methods provided by Enumerable:
+Однако, большинство методов, связанных с обходом массива на самом деле "подмешаны" в Array из модуля с **Enumerable**. Данный модуль, содержит около 20 методов, и все они становятся доступны после подмешивания. Для того, чтобы данные методы "заработали" нужно, чтобы класс, в который "подмешивается" **Enumerable**, реализовал метод `each`.
+
+Во-первых, рассмотрим часть методов входящих в модуль **Enumerable**:
 ```ruby
 [1,2,3,4].collect { |i| i.to_s + "x" } # => ["1x", "2x", "3x", "4x"]
 [1,2,3,4].detect { |i| i.between?(2,3) } # => 2
@@ -292,15 +277,9 @@ x.sort # => ["a", "e", "i", "o", "u"]
 
 ##### Comparable
 
-The Comparable module provides methods that give other classes comparison operators such as `< (less than), <= (less than or equal to), == (is equal to), >= (greater than or equal to), and > (greater than)`, as well as the `between?` method that returns `true` if the value is between(inclusively) the two parameters supplied (for example, `4.between?(3,10) == true`).
+Модуль **Comparable** содержит в себе функции для сравнения, такие как `<, >, <=, >=` и т.д., а также метод `between?(x,y)`.
 
-To provide these methods, the Comparable module uses the `<=>` operator on the class that includes it. `<=>` returns `-1` if the supplied parameter is higher than the object’s value, `0` if they are equal, or `1` if the object’s value is higher than the parameter. For example:
-```
-1 <=> 2
-```
-
-###### Пример
-
+После включения модуля необходимо реализовать оператор `<=>`, чтобы данные методы "заработали". Например,
 ```ruby
 class Song
   include Comparable

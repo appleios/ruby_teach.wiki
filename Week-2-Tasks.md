@@ -19,7 +19,7 @@ min(1,(evel_level - hero_level)) * (hero_level * MULTIPLIER)
 hero_level = min(1, (Math.log(level_points)/5).floor)
 ```
 
-Можно предусмотреть механизм загрузки конфигурации игры hero_hp, MULTIPLIER
+Можно предусмотреть механизм загрузки конфигурации игры (например константы `HERO_HELTH_DEFAULT`, `MULTIPLIER`).
 Можно предусмотреть механизм сохранения текущего состояния игры.
 
 Общий **Gameplay**:

@@ -10,7 +10,7 @@
 
 У каждого персонажа имеется *уровень* (level), определяемый значением level_points. В начале игры level героя равен 1 (и level_points = 1). Когда герой побеждает монстра, он получает *опыт* (experience) равный
 ```
-min(1,(evel_level - hero_level)) * (hero_level * MULTIPLIER)
+max(1,(evel_level - hero_level)) * (hero_level * MULTIPLIER)
 ```
 где `MULTIPLIER` можно задавать через конфигурационный файл, по умолчанию `MULTIPLIER = 8`.
 

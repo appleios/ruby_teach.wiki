@@ -208,9 +208,7 @@ end
 
 Итератор позволяет пройти через все элементы массива или хэша и использовать данные, в процессе. 
 
-However, the Array class (for one) has preincluded the methods provided by the *Enumerable* module, a module that supplies about 20 useful counting- and iteration- related methods, including `collect, detect, find, find_all, include?, max, min, select, sort, and to_a`. All of these use Array’s each method to do their jobs, and if your class can implement an `each` method, you can `include Enumerable`, and get all those methods for freein your own class!
-
-Однако, большинство методов, связанных с обходом массива на самом деле "подмешаны" в Array из модуля с **Enumerable**. Данный модуль, содержит около 20 методов, и все они становятся доступны после подмешивания. Для того, чтобы данные методы "заработали" нужно, чтобы класс, в который "подмешивается" **Enumerable**, реализовал метод `each`.
+Однако, большинство методов, связанных с обходом массива на самом деле "подмешаны" в Array из модуля с [Enumerable](http://ruby-doc.org/core-2.2.1/Enumerable.html). Данный модуль, содержит около 20 методов, и все они становятся доступны после подмешивания. Для того, чтобы данные методы "заработали" нужно, чтобы класс, в который "подмешивается" **Enumerable**, реализовал метод `each`.
 
 Во-первых, рассмотрим часть методов входящих в модуль **Enumerable**:
 ```ruby
@@ -277,7 +275,7 @@ x.sort # => ["a", "e", "i", "o", "u"]
 
 ##### Comparable
 
-Модуль **Comparable** содержит в себе функции для сравнения, такие как `<, >, <=, >=` и т.д., а также метод `between?(x,y)`.
+Модуль [Comparable](http://ruby-doc.org/core-2.2.1/Comparable.html) содержит в себе функции для сравнения, такие как `<, >, <=, >=` и т.д., а также метод `between?(x,y)`.
 
 После включения модуля необходимо реализовать оператор `<=>`, чтобы данные методы "заработали". Например,
 ```ruby

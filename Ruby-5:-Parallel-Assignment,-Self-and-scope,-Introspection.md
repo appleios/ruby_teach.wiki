@@ -1,5 +1,3 @@
-=Parallel Assignment, Self and scope, Introspection
-
 ##### Parallel Assignment
 
 Source: [here](http://ruby-doc.com/docs/ProgrammingRuby/html/tut_expressions.html#UC)

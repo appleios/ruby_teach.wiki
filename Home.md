@@ -14,7 +14,3 @@ Welcome to the Ruby wiki! Here I'm going to share lessons.
 - [[Ruby 10: Threads, Fibers, Lambda and Proc.new, Alias, Enumerator(?)]]
 - [[Ruby 11: Ruby Online - Web, Networking, Sockets, Daemons]]
 - [[Ruby 12: Ruby on Rails]]
-
-
-
-

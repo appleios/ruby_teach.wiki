@@ -1,14 +1,18 @@
+##### What is Rails?
+
+[wiki](https://ru.wikipedia.org/wiki/Ruby_on_Rails)
+[getting started](http://guides.rubyonrails.org/getting_started.html)
+
 ##### MVC
+##### Model
+##### Controllers
+##### Views
+###### Layouts
+###### ERB
 
-##### ActiveRecord and Models
+###### Links
 
-##### Migrations
-
-##### Controllers and Views
-
-##### Links
-
-- [rootdocs](http://rubyonrails.org/documentation/)
+- [documentation](http://rubyonrails.org/documentation/)
 - [apidoc](http://api.rubyonrails.org/)
 - [guides](http://guides.rubyonrails.org/)
 - [book on agile development](https://pragprog.com/book/rails4/agile-web-development-with-rails-4)

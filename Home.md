@@ -12,5 +12,5 @@ Welcome to the Ruby wiki! Here I'm going to share lessons.
 - [[Ruby 7: Dynamic Code Execution, Fork, IO, Win32API]]
 - [[Ruby 8: How ruby dispatching works]]
 - [[Ruby 10: Alias, Block, Lambda and Proc, Threads, Fibers, RubyInline]]
-- [[Ruby 11: Ruby Online - Web, Networking, Sockets, Daemons]]
+- [[Ruby 11: Ruby Online Web, Networking, Sockets, Daemons]]
 - [[Ruby 12: Ruby on Rails]]

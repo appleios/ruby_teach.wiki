@@ -2,6 +2,7 @@
 
 - [wiki](https://ru.wikipedia.org/wiki/Ruby_on_Rails)
 - [getting started](http://guides.rubyonrails.org/getting_started.html)
+- Chapter 13 on Peter Cooper *Beginning Ruby from Novice to Professional Second Edition*
 
 ##### MVC
 ##### Model

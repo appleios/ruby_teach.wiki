@@ -1,7 +1,7 @@
 ##### What is Rails?
 
-[wiki](https://ru.wikipedia.org/wiki/Ruby_on_Rails)
-[getting started](http://guides.rubyonrails.org/getting_started.html)
+- [wiki](https://ru.wikipedia.org/wiki/Ruby_on_Rails)
+- [getting started](http://guides.rubyonrails.org/getting_started.html)
 
 ##### MVC
 ##### Model
